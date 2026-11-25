@@ -4,7 +4,7 @@
  */
 package agenda;
 
-import formularios.CadastroContato;
+import formularios.TelaPrincipal;
 
 /**
  *
@@ -16,7 +16,9 @@ public class Agenda {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        new CadastroContato().setVisible(true);
+        TelaPrincipal menu = new TelaPrincipal();
+        menu.setLocationRelativeTo(null); 
+        menu.setVisible(true);
     }
     
 }

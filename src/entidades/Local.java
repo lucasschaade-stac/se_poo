@@ -62,9 +62,5 @@ public class Local {
 
     public void setEmailResponsavel(String emailResponsavel) {
         this.emailResponsavel = emailResponsavel;
-    }
-    
-    
-    
-    
+    }             
 }

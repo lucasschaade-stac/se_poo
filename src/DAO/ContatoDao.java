@@ -8,6 +8,7 @@ import entidades.Contato;
 import interfaces.ICRUDcontato;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -44,8 +45,7 @@ public class ContatoDao implements ICRUDcontato{
             stm.execute();
             return ct;
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
-            return null;
+            throw new RuntimeException(ex.getMessage());
         }
     }
 
@@ -57,12 +57,13 @@ public class ContatoDao implements ICRUDcontato{
             stm.setInt(1, id);
             stm.execute();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
+            throw new RuntimeException(ex.getMessage());
         }
     }
 
     @Override
     public Contato consultar(int id) {
+        Contato ct = new Contato();
         try {
             String sql = "select * from tb_contatos where id = ?";
             PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
@@ -70,7 +71,6 @@ public class ContatoDao implements ICRUDcontato{
             ResultSet rs = stm.executeQuery();
             
             if (rs.next()) {
-                Contato ct = new Contato();
                 ct.setId(rs.getInt("id"));
                 ct.setNome(rs.getString("nome"));
                 ct.setEmail(rs.getString("email"));
@@ -78,7 +78,7 @@ public class ContatoDao implements ICRUDcontato{
                 return ct;
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
+            throw new RuntimeException(ex.getMessage());
         }
         return null;
     }
@@ -100,7 +100,7 @@ public class ContatoDao implements ICRUDcontato{
                 lista.add(ct);
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
+            throw new RuntimeException(ex.getMessage());           
         }
         return lista;
     }

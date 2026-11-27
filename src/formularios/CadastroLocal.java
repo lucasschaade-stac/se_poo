@@ -4,9 +4,7 @@
  */
 package formularios;
 
-import DAO.ContatoDao;
 import DAO.LocalDao;
-import entidades.Contato;
 import entidades.Local;
 import javax.swing.JOptionPane;
 

@@ -5,10 +5,10 @@
 package entidades;
 
 public class Contato {
-   private int id;
-   private String nome;
-   private String email;
-   private String celular;
+    private int id;
+    private String nome;
+    private String email;
+    private String celular;
 
     public int getId() {
         return id;
@@ -40,10 +40,27 @@ public class Contato {
 
     public void setCelular(String celular) {
         this.celular = celular;
-    }      
+    }
 
     @Override
     public String toString() {
-        return "Contato{" + "id=" + id + ", nome=" + nome + ", email=" + email + ", celular=" + celular + '}';
-    }       
+        return nome;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Contato outro = (Contato) obj;
+        return this.id == outro.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
 }

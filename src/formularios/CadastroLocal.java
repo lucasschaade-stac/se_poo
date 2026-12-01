@@ -6,7 +6,9 @@ package formularios;
 
 import DAO.LocalDao;
 import entidades.Local;
+import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -19,6 +21,47 @@ public class CadastroLocal extends javax.swing.JFrame {
      */
     public CadastroLocal() {
         initComponents();
+        carregarTabela();
+    }
+
+    private void carregarTabela() {
+        List<Local> locais = new LocalDao().consultar();
+        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+        modelo.setNumRows(0);
+
+        for (Local lc : locais) {
+            modelo.addRow(new Object[]{
+                lc.getId(),
+                lc.getNome(),
+                lc.getEndereco(),
+                lc.getNomeResponsavel(),
+                lc.getCelularResponsavel(),
+                lc.getEmailResponsavel()
+            });
+        }
+    }
+
+    private void limparCampos() {
+        jTextFieldId.setText("");
+        jTextFieldNome.setText("");
+        jTextFieldEndereco.setText("");
+        jTextFieldNomeRes.setText("");
+        jTextFieldCelularRes.setText("");
+        jTextFieldEmailRes.setText("");
+    }
+
+    private Integer obterIdInformado() {
+        String textoId = jTextFieldId.getText().trim();
+        if (textoId.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "Informe o Id do local (ou clique em uma linha da tabela).");
+            return null;
+        }
+        try {
+            return Integer.parseInt(textoId);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(rootPane, "O Id deve ser um número inteiro válido.");
+            return null;
+        }
     }
 
     /**
@@ -42,10 +85,19 @@ public class CadastroLocal extends javax.swing.JFrame {
         jTextFieldEmailRes = new javax.swing.JTextField();
         jTextFieldCelularRes = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        jTextFieldId = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Cadastro de Locais");
 
-        jLabelNome.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        jLabelNome.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
         jLabelNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelNome.setText("Cadastro de Locais");
 
@@ -54,7 +106,6 @@ public class CadastroLocal extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
         jLabel3.setText("Informe o endereço:");
-        jLabel3.setToolTipText("");
 
         jLabel4.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
         jLabel4.setText("Informe o nome do responsável:");
@@ -66,47 +117,82 @@ public class CadastroLocal extends javax.swing.JFrame {
         jLabel6.setText("Informe o email do responsável:");
 
         jTextFieldNome.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jTextFieldNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldNomeActionPerformed(evt);
-            }
-        });
 
         jTextFieldEndereco.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jTextFieldEndereco.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldEnderecoActionPerformed(evt);
-            }
-        });
 
         jTextFieldNomeRes.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jTextFieldNomeRes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldNomeResActionPerformed(evt);
-            }
-        });
 
         jTextFieldEmailRes.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jTextFieldEmailRes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldEmailResActionPerformed(evt);
-            }
-        });
 
         jTextFieldCelularRes.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jTextFieldCelularRes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextFieldCelularResActionPerformed(evt);
-            }
-        });
 
         jButton1.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
-        jButton1.setText("Gravar Local");
+        jButton1.setText("Gravar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonGravarActionPerformed(evt);
             }
         });
+
+        jButton5.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        jButton5.setText("Alterar");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonAlterarActionPerformed(evt);
+            }
+        });
+
+        jButton3.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        jButton3.setText("Consultar Todos");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonConsultarTodosActionPerformed(evt);
+            }
+        });
+
+        jButton4.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        jButton4.setText("Consultar");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonConsultarActionPerformed(evt);
+            }
+        });
+
+        jButton2.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        jButton2.setText("Excluir");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonExcluirActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+        jLabel7.setText("Id:");
+
+        jTextFieldId.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Id", "Nome", "Endereço", "Responsável", "Celular", "Email"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -115,8 +201,9 @@ public class CadastroLocal extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
                     .addComponent(jLabelNome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel3)
@@ -124,31 +211,45 @@ public class CadastroLocal extends javax.swing.JFrame {
                             .addComponent(jLabel5)
                             .addComponent(jLabel6))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTextFieldCelularRes, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
-                            .addComponent(jTextFieldNomeRes, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextFieldEndereco, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextFieldCelularRes)
+                            .addComponent(jTextFieldNomeRes)
+                            .addComponent(jTextFieldEndereco)
                             .addComponent(jTextFieldNome)
-                            .addComponent(jTextFieldEmailRes))
-                        .addContainerGap())
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1)
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                            .addComponent(jTextFieldEmailRes)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButton3)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel7)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jTextFieldId, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jButton4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(4, 4, 4)
+                .addGap(7, 7, 7)
                 .addComponent(jLabelNome)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(jTextFieldNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jTextFieldEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(jTextFieldNomeRes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -161,50 +262,133 @@ public class CadastroLocal extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(jTextFieldEmailRes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1)
+                    .addComponent(jButton5)
+                    .addComponent(jTextFieldId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton3)
+                    .addComponent(jButton4)
+                    .addComponent(jButton2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextFieldNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldNomeActionPerformed
-
-    private void jTextFieldEnderecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldEnderecoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldEnderecoActionPerformed
-
-    private void jTextFieldNomeResActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNomeResActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldNomeResActionPerformed
-
-    private void jTextFieldEmailResActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldEmailResActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldEmailResActionPerformed
-
-    private void jTextFieldCelularResActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldCelularResActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldCelularResActionPerformed
-
     private void jButtonGravarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGravarActionPerformed
-        if(jTextFieldNome.getText().trim().isEmpty()){
-            JOptionPane.showMessageDialog(rootPane, "O nome deve ser informado");
+        if (jTextFieldNome.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "O nome do local deve ser informado.");
             return;
         }
-        
+
         Local lc = new Local();
-        lc.setNome(jTextFieldNome.getText());
-        lc.setEndereco(jTextFieldEndereco.getText());
-        lc.setNomeResponsavel(jTextFieldNomeRes.getText());
-        lc.setCelularResponsavel(jTextFieldCelularRes.getText());
-        lc.setEmailResponsavel(jTextFieldEmailRes.getText());
-        
+        lc.setNome(jTextFieldNome.getText().trim());
+        lc.setEndereco(jTextFieldEndereco.getText().trim());
+        lc.setNomeResponsavel(jTextFieldNomeRes.getText().trim());
+        lc.setCelularResponsavel(jTextFieldCelularRes.getText().trim());
+        lc.setEmailResponsavel(jTextFieldEmailRes.getText().trim());
+
         LocalDao dao = new LocalDao();
-        dao.inserir(lc);
-        JOptionPane.showMessageDialog(rootPane, "Local cadastrado com sucesso");
+        if (dao.inserir(lc) != null) {
+            JOptionPane.showMessageDialog(rootPane, "Local cadastrado com sucesso!");
+            limparCampos();
+            carregarTabela();
+        }
     }//GEN-LAST:event_jButtonGravarActionPerformed
+
+    private void jButtonAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAlterarActionPerformed
+        Integer id = obterIdInformado();
+        if (id == null) {
+            return;
+        }
+        if (jTextFieldNome.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "O nome do local deve ser informado.");
+            return;
+        }
+
+        Local lc = new Local();
+        lc.setId(id);
+        lc.setNome(jTextFieldNome.getText().trim());
+        lc.setEndereco(jTextFieldEndereco.getText().trim());
+        lc.setNomeResponsavel(jTextFieldNomeRes.getText().trim());
+        lc.setCelularResponsavel(jTextFieldCelularRes.getText().trim());
+        lc.setEmailResponsavel(jTextFieldEmailRes.getText().trim());
+
+        LocalDao dao = new LocalDao();
+        if (dao.alterar(lc) != null) {
+            JOptionPane.showMessageDialog(rootPane, "Local alterado com sucesso!");
+            limparCampos();
+            carregarTabela();
+        }
+    }//GEN-LAST:event_jButtonAlterarActionPerformed
+
+    private void jButtonConsultarTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarTodosActionPerformed
+        carregarTabela();
+    }//GEN-LAST:event_jButtonConsultarTodosActionPerformed
+
+    private void jButtonConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarActionPerformed
+        Integer id = obterIdInformado();
+        if (id == null) {
+            return;
+        }
+
+        Local lc = new LocalDao().consultar(id);
+        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+        modelo.setNumRows(0);
+
+        if (lc == null) {
+            JOptionPane.showMessageDialog(rootPane, "Local não encontrado para o Id informado.");
+            return;
+        }
+
+        jTextFieldNome.setText(lc.getNome());
+        jTextFieldEndereco.setText(lc.getEndereco());
+        jTextFieldNomeRes.setText(lc.getNomeResponsavel());
+        jTextFieldCelularRes.setText(lc.getCelularResponsavel());
+        jTextFieldEmailRes.setText(lc.getEmailResponsavel());
+
+        modelo.addRow(new Object[]{
+            lc.getId(),
+            lc.getNome(),
+            lc.getEndereco(),
+            lc.getNomeResponsavel(),
+            lc.getCelularResponsavel(),
+            lc.getEmailResponsavel()
+        });
+    }//GEN-LAST:event_jButtonConsultarActionPerformed
+
+    private void jButtonExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonExcluirActionPerformed
+        Integer id = obterIdInformado();
+        if (id == null) {
+            return;
+        }
+
+        try {
+            new LocalDao().deletar(id);
+            JOptionPane.showMessageDialog(rootPane, "Local excluído com sucesso!");
+            limparCampos();
+            carregarTabela();
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(rootPane, "Não foi possível excluir o local (verifique se possui compromissos vinculados).\nDetalhe: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_jButtonExcluirActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int linha = jTable1.getSelectedRow();
+        if (linha >= 0) {
+            jTextFieldId.setText(String.valueOf(jTable1.getValueAt(linha, 0)));
+            jTextFieldNome.setText(String.valueOf(jTable1.getValueAt(linha, 1)));
+            jTextFieldEndereco.setText(String.valueOf(jTable1.getValueAt(linha, 2)));
+            jTextFieldNomeRes.setText(String.valueOf(jTable1.getValueAt(linha, 3)));
+            jTextFieldCelularRes.setText(String.valueOf(jTable1.getValueAt(linha, 4)));
+            jTextFieldEmailRes.setText(String.valueOf(jTable1.getValueAt(linha, 5)));
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -232,7 +416,6 @@ public class CadastroLocal extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(CadastroLocal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -244,15 +427,23 @@ public class CadastroLocal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabelNome;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextFieldCelularRes;
     private javax.swing.JTextField jTextFieldEmailRes;
     private javax.swing.JTextField jTextFieldEndereco;
+    private javax.swing.JTextField jTextFieldId;
     private javax.swing.JTextField jTextFieldNome;
     private javax.swing.JTextField jTextFieldNomeRes;
     // End of variables declaration//GEN-END:variables

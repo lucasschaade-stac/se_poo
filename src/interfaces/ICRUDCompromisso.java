@@ -1,14 +1,20 @@
-package interfaces;
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
+package interfaces;
+
+import entidades.Compromisso;
+import java.util.List;
 
 /**
  *
  * @author lucas_schaade
  */
-public class ICRUDCompromisso {
-    
+public interface ICRUDCompromisso {
+    Compromisso inserir(Compromisso cp);
+    Compromisso alterar(Compromisso cp);
+    void deletar(int id);
+    Compromisso consultar(int id);
+    List<Compromisso> consultar();
 }

@@ -16,9 +16,24 @@ public class Agenda {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        TelaPrincipal menu = new TelaPrincipal();
-        menu.setLocationRelativeTo(null); 
-        menu.setVisible(true);
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            // Mantém o tema padrão caso o Nimbus não esteja disponível
+        }
+
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                TelaPrincipal menu = new TelaPrincipal();
+                menu.setLocationRelativeTo(null);
+                menu.setVisible(true);
+            }
+        });
     }
-    
+
 }
